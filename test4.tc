@@ -1,0 +1,8 @@
+int i, limit, sum;
+i = 0;
+limit = 4;
+sum = 0;
+while (i < limit) {
+    sum = sum + i;
+    i = i + 1;
+}

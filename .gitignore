@@ -1,0 +1,15 @@
+# Build outputs
+parser
+run
+*.o
+
+# Generated lexer/parser sources (from flex/bison)
+lex.yy.c
+y.tab.c
+y.tab.h
+
+# Windows metadata
+*.Zone.Identifier
+
+# Local workspace artifacts
+.codex
