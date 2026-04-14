@@ -10,6 +10,7 @@ y.tab.h
 
 # Windows metadata
 *.Zone.Identifier
+*:Zone.Identifier
 
 # Local workspace artifacts
 .codex
