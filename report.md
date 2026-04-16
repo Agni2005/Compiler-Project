@@ -20,11 +20,17 @@ The compiler works in six stages: lexical analysis, syntax analysis with AST con
 
 ---
 
-## Lexical and Syntax Rules
+## Architecture
 
-The lexer in `lexer.l` recognizes `int`, `if`, `else`, `while`, identifiers, numbers, arithmetic operators, relational operators, delimiters, and assignment. Whitespace is ignored, and each token is logged so the lexical phase can print both token type and lexeme.
+The project is organized as a small compiler pipeline built around `flex`, `bison`, and C. `lexer.l` handles tokenization, `parser.y` builds the AST and drives syntax analysis, `symbol_table.c` manages declaration checks, `optimizer.c` performs local TAC optimizations, and `codegen.c` emits both three-address code and ToyRISC-style target code.
 
-The grammar in `parser.y` accepts programs of the form `decls stmts`, where declarations use `int a, b, c;`, statements include assignment, `if`, `if-else`, `while`, and nested blocks, and expressions support precedence-aware arithmetic plus comparisons. The parser builds an AST using nodes for declarations, statements, blocks, identifiers, numbers, and binary operators.
+## Core Grammar
+
+The grammar in `parser.y` accepts a program as `decls stmts`, where declarations are introduced with `int` and can list multiple identifiers. Statements include assignment, `if`, `if-else`, `while`, and nested blocks. Expressions support the usual precedence for `+`, `-`, `*`, and `/`, along with relational operators `<`, `>`, `==`, and `!=`.
+
+## Parser
+
+The parser is a LALR(1) parser, which is the default parser style for this setup. It reduces the input into a linked AST, creating nodes for the program, declarations, blocks, assignments, conditionals, loops, literals, identifiers, and binary operations, then passes the tree to semantic analysis. If parsing succeeds, the main flow continues through symbol-table validation, TAC generation, optimization, and target-code emission.
 
 ---
 
