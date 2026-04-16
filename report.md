@@ -3,9 +3,9 @@
 ## Mini Compiler for Toy-C Report
 
 This project implements a small Toy-C compiler using `flex + bison + C`.
-It accepts a restricted C-like language, builds an AST, performs semantic checks, generates three-address code, optimizes the TAC, and prints target code for a simple ToyRISC-style machine.
+It accepts a toy C-like language, builds an AST, performs semantic checks, generates three-address code, optimizes the TAC, and prints target code.
 
-## Supported Toy-C Features
+## Supported Toy-C Features (as given in assignment)
 
 - Variable declarations using `int`
 - Assignment statements
@@ -32,9 +32,9 @@ The grammar in `parser.y` accepts programs of the form `decls stmts`, where decl
 
 Semantic analysis initializes the symbol table, rejects redeclarations, and reports use-before-declaration errors by checking every identifier in assignments, expressions, `if`, `while`, and nested blocks. After a successful check, the table is printed in declaration order.
 
-TAC generation turns every non-trivial expression into a temporary, emits one instruction per arithmetic or relational operator, lowers assignments directly, and uses labels plus `ifFalse` and `goto` for `if` and `while` control flow.
+TAC generation turns every non-trivial expression into a temporary variable (t1, t2, etc.), emits one instruction per arithmetic or relational operator, lowers assignments directly, and uses labels plus `ifFalse` and `goto` for `if` and `while` control flow.
 
-The target generator maps optimized TAC to ToyRISC-style code: constants use `LOADI`, variables use `LOAD`, arithmetic and comparisons use the matching register instructions, and branches become `JZ` and `JMP`.
+The target generator maps optimized TAC to RISC style code: constants use `LOADI`, variables use `LOAD`, arithmetic and comparisons use the matching register instructions, and branches become `JZ` and `JMP`.
 
 ---
 
